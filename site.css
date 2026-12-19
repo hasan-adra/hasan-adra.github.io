@@ -375,7 +375,8 @@ html.js .rv.in{opacity:1;transform:none}
 .pill.hide{transform:translate(-50%,140%);opacity:0}
 .pill em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.08em}
 .pill span{overflow:hidden;text-overflow:ellipsis}
-@media (max-width:1100px){.rail{display:none}.pill{display:flex}}
+@media (max-width:1100px){.rail{display:none}.pill{display:flex}.end{padding-bottom:110px}}
+@media (max-width:700px){.bigname{font-size:31vw;line-height:.82}.bigname span,.bigname em{display:block}}
 
 /* ---------- the CISO Brief, as an object ---------- */
 .book.brief-on{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}

@@ -47,6 +47,9 @@
   function themeState() {
     var mid = innerHeight * 0.5, t = "dark";
     themed.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) t = s.getAttribute("data-theme"); });
+    /* a short closing section never reaches the middle of the screen: once it is well in view, it sets the theme */
+    var last = themed[themed.length - 1], lr = last && last.getBoundingClientRect();
+    if (lr && lr.top < innerHeight * 0.7) t = last.getAttribute("data-theme");
     body.classList.toggle("light", t === "light");
     var m = doc.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#EDE9E1" : "#08090B";
   }
