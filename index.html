@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasan Adra portfolio</title>
+<meta name="claude:search" content="Portfolio of Hasan Adra, a marketing and content lead in cybersecurity and AI media. A single scrolling page: how he sets a content strategy and reads a market, the operation he leads to deliver it, then evidence: audience growth among decision-makers, a brand launch, a design system, an AI-assisted newsroom, client programs and writing. Light editorial layout with short case notes and key numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: a quiet printed-catalogue page. Narrow text column on the left edge,
+     images run wide on a tinted mat, one cobalt accent used only for numbers and links. */
+  color-scheme: light;
+  --paper:#F3F4F1;      /* cool off-white ground */
+  --mat:#E6E8E3;        /* image mat and rules */
+  --ink:#12161B;        /* text */
+  --ink-soft:#525A63;   /* secondary text */
+  --accent:#2440E6;     /* cobalt: numbers, links, markers */
+  --night:#0E1419;      /* dark band */
+  --display:"Bricolage Grotesque","IBM Plex Sans","Segoe UI",sans-serif;
+  --body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--ink)}
+.bar strong{font-family:var(--display);font-size:19px}
+.bar nav{display:flex;gap:22px;flex-wrap:wrap}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:14.5px}
+.bar nav a:hover{color:var(--accent)}
+
+/* intro */
+.intro{padding:72px 0 56px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:56px;align-items:end}
+.intro h1{font-size:clamp(40px,6.2vw,84px)}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.intro p{margin:0;color:var(--ink-soft);max-width:44ch}
+.intro .who{display:flex;flex-direction:column;gap:14px}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.nums div{padding:26px 22px 24px 0;border-right:1px solid var(--mat)}
+.nums div+div{padding-left:22px}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:var(--display);font-size:clamp(34px,4vw,54px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums span{display:block;margin-top:10px;font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+
+/* cases */
+.case{padding:84px 0 0}
+.case-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;margin-bottom:34px}
+.case-head .n{font-family:var(--mono);color:var(--accent);font-size:14px}
+.case-head h2{font-size:clamp(30px,3.6vw,48px);margin-top:10px}
+.case-head .lede{margin:0 0 18px;font-size:18.5px;max-width:58ch}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0;font-size:15px;border-top:1px solid var(--mat);padding-top:16px}
+.facts dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding-top:3px}
+.facts dd{margin:0;max-width:60ch}
+.shots{display:grid;gap:14px}
+.shots figure{margin:0;background:var(--mat);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.shots img{width:100%;height:auto;margin:auto 0}
+.shots figcaption{font-size:13px;color:var(--ink-soft);line-height:1.4}
+.g-1{grid-template-columns:minmax(0,1fr)}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-wide{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.shots+.shots{margin-top:14px}
+
+/* dark band: the monitoring system, drawn as a pipeline */
+.band{background:var(--night);color:#EEF1EE;margin-top:84px;padding:72px 0}
+.band .label,.band .lede{color:#A9B3B8}
+.band h2{font-size:clamp(30px,3.6vw,48px);margin:10px 0 16px}
+.band .n{font-family:var(--mono);color:#8FA2FF;font-size:14px}
+.band .lede{max-width:62ch;font-size:18.5px;margin:0 0 40px}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #2A343C}
+.pipe div{padding:22px;border-right:1px solid #2A343C}
+.pipe div:last-child{border-right:0}
+.pipe b{display:block;font-family:var(--display);font-size:38px;line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.pipe i{display:block;font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8FA2FF;margin-bottom:14px}
+.pipe span{display:block;margin-top:10px;font-size:14.5px;color:#A9B3B8;line-height:1.45}
+.band p.note{margin:26px 0 0;color:#A9B3B8;max-width:70ch;font-size:15.5px}
+
+.vid video{width:100%;height:auto;display:block;background:#000}
+.shots.inner{gap:14px;align-content:start}
+.en{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.en a{display:flex;flex-direction:column;gap:14px;min-height:190px;padding:24px;background:var(--ink);color:#F3F4F1;text-decoration:none}
+.en a .label{color:#8FA2FF}
+.en a b{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.12;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+.en a i{font-style:normal;margin-top:auto;font-size:14px;color:#A9B3B8}
+.en a:hover b{text-decoration:underline;text-underline-offset:5px}
+.sub{font-size:22px;margin:44px 0 16px}
+.en.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.en.three a b{font-size:clamp(19px,1.9vw,24px)}
+@media (max-width:860px){.en,.en.three{grid-template-columns:minmax(0,1fr)}}
+
+/* lists */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:8px}
+.cols h3{font-size:22px;margin-bottom:10px}
+.cols p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+.cols p a{display:inline-block;margin-top:8px}
+.writing{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.writing li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:13px 0;border-bottom:1px solid var(--mat);font-size:15.5px}
+.writing li span{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding-top:4px}
+.writing a{color:var(--ink)}
+.writing a:hover{color:var(--accent)}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 36px;margin:0;padding:0;list-style:none;font-size:15px}
+.path li{border-top:1px solid var(--mat);padding-top:12px}
+.path b{display:block}
+.path span{color:var(--ink-soft)}
+.sec-title{font-size:clamp(26px,3vw,38px);margin-bottom:26px}
+
+footer{margin-top:96px;border-top:1px solid var(--ink);padding:40px 0 64px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}
+footer h2{font-size:clamp(28px,3.4vw,44px)}
+footer p{margin:0 0 10px;color:var(--ink-soft);max-width:56ch;font-size:15.5px}
+footer .contact{font-family:var(--mono);font-size:14px;color:var(--ink)}
+
+@media (max-width:860px){
+  .intro,.case-head,footer{grid-template-columns:minmax(0,1fr);gap:24px}
+  .nums,.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums div{padding:20px 16px 18px 0}.nums div+div{padding-left:0}.nums div:nth-child(even){padding-left:16px}
+  .nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid var(--mat)}
+  .pipe div:nth-child(2){border-right:0}.pipe div:nth-child(-n+2){border-bottom:1px solid #2A343C}
+  .g-3,.g-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-wide,.cols,.path{grid-template-columns:minmax(0,1fr)}
+  .case{padding-top:60px}
+}
+@media (max-width:480px){
+  .wrap{padding:0 18px}
+  .g-2{grid-template-columns:minmax(0,1fr)}
+  .writing li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .shots figure{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{font-size:11.5pt;background:#fff}
+  .bar nav{display:none}
+  .wrap{max-width:none;padding:0}
+  .intro{padding:28px 0}
+  .case{padding-top:0;break-before:page}
+  .band{break-before:page;margin-top:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .shots figure,.nums,.pipe{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .more{break-before:page}
+}
+
+/* approach */
+.think{padding:72px 0 0}
+.think h2{font-size:clamp(30px,3.6vw,48px);max-width:20ch}
+.think .lede{font-size:18.5px;max-width:62ch;margin:16px 0 34px}
+.think ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;border-top:1px solid var(--ink)}
+.think li{padding:22px 0 24px;border-bottom:1px solid var(--mat)}
+.think li span{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent)}
+.think h3{font-size:23px;margin:8px 0 8px}
+.think li p{margin:0;font-size:15.5px;color:var(--ink-soft);max-width:52ch}
+@media (max-width:860px){.think ol{grid-template-columns:minmax(0,1fr)}}
+@media print{.think{padding-top:20px}.think li{break-inside:avoid}}
+
+/* operation map */
+.op{padding:72px 0 0}
+.op h2{font-size:clamp(30px,3.6vw,48px);max-width:20ch}
+.op .lede{font-size:18.5px;max-width:62ch;margin:16px 0 30px}
+.tbl{overflow-x:auto;border-top:1px solid var(--ink)}
+.tbl table{width:100%;border-collapse:collapse;min-width:720px;font-size:15px}
+.tbl th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;text-align:left;padding:12px 18px 12px 0}
+.tbl td{padding:15px 18px 15px 0;border-top:1px solid var(--mat);vertical-align:top;line-height:1.45}
+.tbl td:first-child{font-family:var(--display);font-weight:600;font-size:18px;white-space:nowrap}
+.tbl td:last-child{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:500;padding-right:0}
+.bound{margin:30px 0 0;padding:20px 24px;background:var(--mat);max-width:none;font-size:16px}
+.bound b{font-family:var(--display)}
+.g-one{grid-template-columns:minmax(0,1fr);max-width:640px}
+.cols.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 56px}
+.audio{background:var(--mat);padding:22px;display:flex;flex-direction:column;gap:12px}
+.audio audio{width:100%}
+.audio span{font-size:13px;color:var(--ink-soft)}
+.notice{margin:14px 0 0;font-size:13.5px;color:var(--ink-soft);border-left:2px solid var(--accent);padding-left:12px;max-width:70ch}
+@media (max-width:860px){.cols.four{grid-template-columns:minmax(0,1fr)}}
+@media print{.op{padding-top:20px}.tbl table{min-width:0}}
+
+/* audience charts */
+.hero4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.hero4 div{background:var(--ink);color:#F3F4F1;padding:22px}
+.hero4 b{display:block;font-family:var(--display);font-size:clamp(34px,4vw,52px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero4 span{display:block;margin-top:10px;font-size:14px;color:#A9B3B8;line-height:1.4}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.chart{margin:0;background:#fff;border:1px solid var(--mat);padding:22px;min-width:0;display:flex;flex-direction:column}
+.chart.wide{grid-column:1/-1}
+.stack{display:grid;gap:14px;align-content:start;min-width:0}
+.chart figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.chart figcaption b{font-family:var(--display);font-size:19px}
+.chart figcaption span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.chart .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}
+.chart .lg i.o{background:none;border:1.5px solid var(--ink-soft)}
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.bl li{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:13.5px;line-height:1.25}
+.bl .k{color:var(--ink-soft);overflow-wrap:anywhere}
+.bl .t{height:14px;display:block}
+.bl .t i{display:block;height:100%;min-width:2px;background:#B9BEC4;border-radius:0 4px 4px 0}
+.bl .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bl .v em{font-style:normal;color:var(--ink-soft);display:inline-block;width:2.6em}
+.bl li.hot .k{color:var(--ink);font-weight:600}
+.bl li.hot .t i{background:var(--accent)}
+.chart .cap{margin:auto 0 0;padding-top:16px;font-size:14px;color:var(--ink);max-width:62ch}
+.chart svg{width:100%;height:auto;display:block}
+.chart svg .sv{font:500 12px var(--body);fill:var(--ink);font-variant-numeric:tabular-nums}
+.chart svg .sm{font:11.5px var(--mono);fill:var(--ink-soft)}
+.src{font-size:12.5px;color:var(--ink-soft);margin:12px 0 0}
+/* sources band */
+.srcs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:56px;align-items:center;border-top:1px solid #2A343C;padding-top:30px}
+.srcs b{display:block;font-family:var(--display);font-size:clamp(72px,10vw,132px);line-height:.9;letter-spacing:-.04em;color:#fff}
+.srcs span{display:block;margin-top:12px;color:#A9B3B8;font-size:15.5px}
+.srcs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.srcs li{padding:11px 0;border-bottom:1px solid #2A343C;font-size:15.5px}
+/* booklet and featured study */
+.book{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center;margin-top:14px}
+.book figure{margin:0}
+.book h3{font-size:clamp(24px,2.6vw,32px);margin:10px 0 12px}
+.book p{margin:0 0 12px;max-width:52ch}
+.book .ar{font-family:"IBM Plex Sans Arabic",var(--body);font-size:17px;color:var(--ink-soft)}
+.feat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:end;padding:30px;background:var(--accent);color:#fff;text-decoration:none;margin-bottom:14px}
+.feat .label{color:#C9D1FF}
+.feat b{display:block;font-family:var(--display);font-size:clamp(28px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;margin-top:12px}
+.feat p{margin:0;font-size:16.5px;color:#E7EAFF;max-width:54ch}
+.feat:hover b{text-decoration:underline;text-underline-offset:6px}
+@media (max-width:860px){.hero4{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.srcs,.book,.feat{grid-template-columns:minmax(0,1fr);gap:20px}.srcs ul{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.bl li{grid-template-columns:minmax(0,7em) minmax(0,1fr) 6.4em;font-size:12.5px}.chart{padding:14px}}
+@media print{.chart,.hero4,.feat,.book{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="bar">
+    <strong>Hasan Adra</strong>
+    <nav aria-label="Sections">
+      <a href="#approach">Approach</a>
+      <a href="#operation">The operation</a>
+      <a href="#work">Evidence</a>
+      <a href="#programs">Client programs</a>
+      <a href="#audio">Audio</a>
+      <a href="#writing">Writing</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1>I lead marketing and content that earn the attention of <em>decision-makers</em>.</h1>
+    <div class="who">
+      <span class="label">Marketing and content leader · Cybersecurity and AI · Arabic / English</span>
+      <p>Eight years in tech media. For the past 16 months I have led marketing, content and growth at Cybercast, Saudi Arabia's best-known cybersecurity media platform, and launched its AI sister brand, AIcast. I set the strategy with the founder, lead a team of up to 11, and built the operation that delivers the plan every day.</p>
+    </div>
+  </section>
+
+  <section class="nums" aria-label="Key numbers">
+    <div><b>31.8K</b><span>Cybercast LinkedIn followers, up from 6,000 in 16 months. Not one sponsored follower in the past year.</span></div>
+    <div><b>600+</b><span>C-level executives in that audience, among 4,700+ managers and above: the people security vendors sell to.</span></div>
+    <div><b>11+</b><span>client content programs delivered, for vendors such as Exabeam and Resecurity.</span></div>
+    <div><b>2</b><span>brands on one team and one set of systems. AIcast went from idea to 5,555 followers in eight months.</span></div>
+  </section>
+
+  <section class="think" id="approach">
+    <span class="label">How I lead marketing</span>
+    <h2>Decide first, then build</h2>
+    <p class="lede">Content is a tool, not the goal. The work starts with who has to be reached, what they need in order to trust a brand, and what the business gets when they do. The systems further down this page exist to carry out those answers.</p>
+    <ol>
+      <li><span>01</span><h3>An audience is measured by who is in it</h3><p>Cybercast is built for the people who buy and run security. So the number I report first is not the follower count. It is the 4,700+ managers, directors, VPs and owners in that audience, 600+ of them C-level, with 60% of located followers in Saudi Arabia and none of them bought.</p></li>
+      <li><span>02</span><h3>Editors decide, systems do the legwork</h3><p>A security publication lives on being right. Editors choose every story, check it and publish it. The systems I built take the repetitive preparation off their desks, so their time goes to judgment.</p></li>
+      <li><span>03</span><h3>Decide once, as a rule</h3><p>Design, sourcing and workflow decisions are made once and written into systems. That is why AIcast could launch on Cybercast's foundations, and why a team of up to 11 carries two brands in two languages.</p></li>
+      <li><span>04</span><h3>Content has to earn its place commercially</h3><p>Client programs start from what a vendor needs from the Saudi market: a book for CISOs, a gated report, an executive's byline. I co-develop the sponsorship proposals and pricing, and take part in the client negotiations.</p></li>
+      <li><span>05</span><h3>Borrowed authority compounds</h3><p>I lead the expert-voices program: opinion pieces under the bylines of cybersecurity leaders, from full ghostwriting to developing their own drafts, plus insight pieces drawn from executive talks.</p></li>
+      <li><span>06</span><h3>Be in the room where the market meets</h3><p>Cybercast is a media and community partner of Black Hat MEA and LEAP. I coordinated the Black Hat MEA 2025 campaign and coverage before, during and after the event, including liaison with the organizers.</p></li>
+    </ol>
+  </section>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <span class="n">Reading the market</span>
+    <h2>I know where the cybersecurity story starts</h2>
+    <p class="lede">Before speaking to a market you have to see it. I mapped the sources the cybersecurity industry actually runs on, and the team's daily reading starts from that map.</p>
+    <div class="srcs">
+      <div><b>613</b><span>vetted sources, mapped and monitored</span></div>
+      <ul>
+        <li>Security press</li>
+        <li>Vendor threat research</li>
+        <li>Independent security researchers</li>
+        <li>Vulnerability advisories</li>
+        <li>National cyber agencies and CERTs</li>
+        <li>Regulators and standards bodies</li>
+        <li>AI security sources</li>
+        <li>Industry reports</li>
+      </ul>
+    </div>
+    <p class="note">The same thinking applies to a product company: know the sources, competitors and conversations before choosing the message and the moment.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section class="op" id="operation">
+    <span class="label">The operation</span>
+    <h2>One owner, from plan to publishing</h2>
+    <p class="lede">A plan is worth what gets delivered. I lead every function below, and I have turned most of the production ones into systems that run the same way every day.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Function</th><th>What I own</th><th>How it runs</th><th>Volume</th></tr></thead>
+        <tbody>
+          <tr><td>Strategy</td><td>The content plan, priorities and performance reporting for both brands</td><td>Set with the founder and tracked in performance reports</td><td>2 brands</td></tr>
+          <tr><td>Team</td><td>Hiring, onboarding and coordination of writers, designers and editors</td><td>Staff and freelancers working inside the same systems</td><td>Up to 11 people</td></tr>
+          <tr><td>Client programs</td><td>Delivery from concept to design direction, plus a share in proposals, pricing and negotiations</td><td>Books, gated reports, bylines and campaigns for vendors</td><td>11+ programs</td></tr>
+          <tr><td>Thought leadership</td><td>The expert-voices program under the bylines of security leaders</td><td>From full ghostwriting to developing their drafts</td><td>Ongoing</td></tr>
+          <tr><td>Events</td><td>Campaigns and coverage around the industry's main events</td><td>Before, during and after, with organizer liaison</td><td>Black Hat MEA, LEAP</td></tr>
+          <tr><td>Sourcing</td><td>The map of sources the industry runs on, and the monitor that reads them</td><td>A daily automated sweep that feeds the editors' desk</td><td>613 sources</td></tr>
+          <tr><td>Newsroom</td><td>Verification, platform copy and the website draft for both brands</td><td>Editors choose and publish every story. The system prepares research, copy and design for them</td><td>828 stories in 11 weeks</td></tr>
+          <tr><td>Design</td><td>The design system: components, rules and every visual ruling</td><td>Generated from the system, in Arabic and English</td><td>844 post designs</td></tr>
+          <tr><td>Video</td><td>The program I founded, and nearly all of its motion and graphic design</td><td>Overlays and subtitles generated from code</td><td>160+ videos in 12 months</td></tr>
+          <tr><td>Newsletter</td><td>The weekly briefing: angle, headline, cover, data cards</td><td>Built each week from the published archive, with a fact-check file</td><td>11 weeks in a row</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bound"><b>Where the boundary sits.</b> Headcount, tooling budget and paid distribution are the platform owner's investment decisions. The plan, the priorities and everything built within that ceiling are mine. There is no agency and no design department behind this work.</p>
+  </section>
+
+  <main id="work">
+
+    <article class="case">
+      <div class="case-head">
+        <div><span class="n">01 / Audience</span><h2>An audience of decision-makers, none of it bought</h2></div>
+        <div>
+          <p class="lede">Cybercast's LinkedIn audience grew from 6,000 to 31,800 in 16 months. What matters to a vendor is who they are, where they work and how they got here. LinkedIn's own analytics answer all three.</p>
+          <dl class="facts">
+            <dt>Starting point</dt><dd>A one-year-old platform at 6,000 followers. Growth came from the founder's own network and the occasional trending story. The work was improvised and its parts did not connect: no shared plan, and no production engine behind it.</dd>
+            <dt>Decision</dt><dd>Stop waiting for trends. Build an operation that plans its stories and events, aims them at a defined audience, and collects the result on purpose. A trend that gives an improvised team a small lift gives an organised competitor many times more.</dd>
+            <dt>Refused</dt><dd>Trading quality for volume. This audience is senior and expert, and one error costs its trust. The same went for faked or passed-off work inside the team: it undermines everyone else's effort and the system built on it.</dd>
+            <dt>Team</dt><dd>Raised the standard: develop people first, replace only once the chances were used up. I hired three profiles on purpose: proven technical ability, specialists I had already worked with and could trust without watching, and promising juniors who learn fast and fit an early-stage budget.</dd>
+            <dt>Role</dt><dd>Owner of the content plan and priorities for both platforms, and of the reporting that tracks them.</dd>
+            <dt>Levers</dt><dd>A video program I founded, now a top growth driver. A weekly newsletter whose subscribers tripled. Opinion pieces under the bylines of security leaders. Campaigns around Black Hat MEA and LEAP, where Cybercast is a media and community partner.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="hero4">
+        <div><b>4,730</b><span>managers, directors, VPs, owners, partners and C-level</span></div>
+        <div><b>602</b><span>C-level executives</span></div>
+        <div><b>60%</b><span>in Saudi Arabia, the target market</span></div>
+        <div><b>0</b><span>followers bought. 95% organic, 5% free page invitations</span></div>
+      </div>
+      <div class="charts"><figure class="chart wide"><figcaption><b>New followers per month, 2026</b><span class="lg"><i style="background:#2440E6"></i>Organic<i style="background:#93A0F0"></i>Page invitations<i class="o"></i>Sponsored: 0</span></figcaption><svg viewBox="0 0 720 250" role="img" aria-label="Monthly new followers, January to November 2026, rising from 814 to 2,811"><line x1="0" x2="720" y1="220" y2="220" stroke="#12161B" stroke-width="1"/><g><title>January 2026: 814 new followers (779 organic, 35 invited, 0 sponsored)</title><rect x="20.8" y="167.0" width="38.4" height="53.0" fill="#2440E6"/><rect x="20.8" y="162.6" width="38.4" height="2.4" rx="2" fill="#93A0F0"/><text x="40.0" y="156.6" text-anchor="middle" class="sv">814</text><text x="40.0" y="240" text-anchor="middle" class="sm">Jan</text></g><g><title>February 2026: 673 new followers (658 organic, 15 invited, 0 sponsored)</title><rect x="84.8" y="175.3" width="38.4" height="44.7" fill="#2440E6"/><rect x="84.8" y="171.3" width="38.4" height="2.0" rx="2" fill="#93A0F0"/><text x="104.0" y="165.3" text-anchor="middle" class="sv">673</text><text x="104.0" y="240" text-anchor="middle" class="sm">Feb</text></g><g><title>March 2026: 623 new followers (605 organic, 18 invited, 0 sponsored)</title><rect x="148.8" y="178.9" width="38.4" height="41.1" fill="#2440E6"/><rect x="148.8" y="174.9" width="38.4" height="2.0" rx="2" fill="#93A0F0"/><text x="168.0" y="168.9" text-anchor="middle" class="sv">623</text><text x="168.0" y="240" text-anchor="middle" class="sm">Mar</text></g><g><title>April 2026: 1,051 new followers (1,015 organic, 36 invited, 0 sponsored)</title><rect x="212.8" y="151.0" width="38.4" height="69.0" fill="#2440E6"/><rect x="212.8" y="146.5" width="38.4" height="2.4" rx="2" fill="#93A0F0"/><text x="232.0" y="140.5" text-anchor="middle" class="sv">1,051</text><text x="232.0" y="240" text-anchor="middle" class="sm">Apr</text></g><g><title>May 2026: 1,492 new followers (1,447 organic, 45 invited, 0 sponsored)</title><rect x="276.8" y="121.6" width="38.4" height="98.4" fill="#2440E6"/><rect x="276.8" y="116.5" width="38.4" height="3.1" rx="2" fill="#93A0F0"/><text x="296.0" y="110.5" text-anchor="middle" class="sv">1,492</text><text x="296.0" y="240" text-anchor="middle" class="sm">May</text></g><g><title>June 2026: 1,726 new followers (1,665 organic, 61 invited, 0 sponsored)</title><rect x="340.8" y="106.8" width="38.4" height="113.2" fill="#2440E6"/><rect x="340.8" y="100.6" width="38.4" height="4.1" rx="2" fill="#93A0F0"/><text x="360.0" y="94.6" text-anchor="middle" class="sv">1,726</text><text x="360.0" y="240" text-anchor="middle" class="sm">Jun</text></g><g><title>July 2026: 1,703 new followers (1,639 organic, 64 invited, 0 sponsored)</title><rect x="404.8" y="108.5" width="38.4" height="111.5" fill="#2440E6"/><rect x="404.8" y="102.2" width="38.4" height="4.4" rx="2" fill="#93A0F0"/><text x="424.0" y="96.2" text-anchor="middle" class="sv">1,703</text><text x="424.0" y="240" text-anchor="middle" class="sm">Jul</text></g><g><title>August 2026: 1,261 new followers (1,231 organic, 30 invited, 0 sponsored)</title><rect x="468.8" y="136.3" width="38.4" height="83.7" fill="#2440E6"/><rect x="468.8" y="132.2" width="38.4" height="2.0" rx="2" fill="#93A0F0"/><text x="488.0" y="126.2" text-anchor="middle" class="sv">1,261</text><text x="488.0" y="240" text-anchor="middle" class="sm">Aug</text></g><g><title>September 2026: 2,189 new followers (2,047 organic, 142 invited, 0 sponsored)</title><rect x="532.8" y="80.8" width="38.4" height="139.2" fill="#2440E6"/><rect x="532.8" y="69.1" width="38.4" height="9.7" rx="2" fill="#93A0F0"/><text x="552.0" y="63.1" text-anchor="middle" class="sv">2,189</text><text x="552.0" y="240" text-anchor="middle" class="sm">Sep</text></g><g><title>October 2026: 2,882 new followers (2,644 organic, 238 invited, 0 sponsored)</title><rect x="596.8" y="40.2" width="38.4" height="179.8" fill="#2440E6"/><rect x="596.8" y="22.0" width="38.4" height="16.2" rx="2" fill="#93A0F0"/><text x="616.0" y="16.0" text-anchor="middle" class="sv">2,882</text><text x="616.0" y="240" text-anchor="middle" class="sm">Oct</text></g><g><title>November 2026: 2,811 new followers (2,577 organic, 234 invited, 0 sponsored)</title><rect x="660.8" y="44.7" width="38.4" height="175.3" fill="#2440E6"/><rect x="660.8" y="26.8" width="38.4" height="15.9" rx="2" fill="#93A0F0"/><text x="680.0" y="20.8" text-anchor="middle" class="sv">2,811</text><text x="680.0" y="240" text-anchor="middle" class="sm">Nov</text></g></svg><p class="cap">Monthly growth more than tripled between January and November. Over the 12 months to 16 December 2026: 21,400 new followers, 20,347 organic (95.1%), 1,053 through LinkedIn's free page invitations (4.9%), and 0 from paid promotion. December alone had added 3,795 by the 16th.</p></figure><figure class="chart"><figcaption><b>Seniority</b><span>Decision-makers in blue</span></figcaption><ul class="bl"><li class="hot" title="C-level: 602 followers (2.7%)"><span class="k">C-level</span><span class="t"><i style="width:7.0%"></i></span><span class="v">602<em>3%</em></span></li><li class="hot" title="Vice president: 435 followers (2.0%)"><span class="k">Vice president</span><span class="t"><i style="width:5.1%"></i></span><span class="v">435<em>2%</em></span></li><li class="hot" title="Director: 1,570 followers (7.1%)"><span class="k">Director</span><span class="t"><i style="width:18.4%"></i></span><span class="v">1,570<em>7%</em></span></li><li class="hot" title="Owner: 345 followers (1.6%)"><span class="k">Owner</span><span class="t"><i style="width:4.0%"></i></span><span class="v">345<em>2%</em></span></li><li class="hot" title="Partner: 57 followers (0.3%)"><span class="k">Partner</span><span class="t"><i style="width:0.7%"></i></span><span class="v">57<em>&lt;1%</em></span></li><li class="hot" title="Manager: 1,721 followers (7.8%)"><span class="k">Manager</span><span class="t"><i style="width:20.1%"></i></span><span class="v">1,721<em>8%</em></span></li><li title="Senior: 8,031 followers (36.5%)"><span class="k">Senior</span><span class="t"><i style="width:94.0%"></i></span><span class="v">8,031<em>36%</em></span></li><li title="Entry level: 8,544 followers (38.8%)"><span class="k">Entry level</span><span class="t"><i style="width:100.0%"></i></span><span class="v">8,544<em>39%</em></span></li><li title="In training: 692 followers (3.1%)"><span class="k">In training</span><span class="t"><i style="width:8.1%"></i></span><span class="v">692<em>3%</em></span></li></ul><p class="cap">4,730 followers at manager level or above: 21% of the 22,016 whose seniority LinkedIn reports. With senior specialists, 58%.</p></figure><figure class="chart"><figcaption><b>Country</b><span>From LinkedIn's top 100 locations</span></figcaption><ul class="bl"><li class="hot" title="Saudi Arabia: 8,643 followers (59.7%)"><span class="k">Saudi Arabia</span><span class="t"><i style="width:100.0%"></i></span><span class="v">8,643<em>60%</em></span></li><li title="Egypt: 2,514 followers (17.4%)"><span class="k">Egypt</span><span class="t"><i style="width:29.1%"></i></span><span class="v">2,514<em>17%</em></span></li><li title="Morocco: 707 followers (4.9%)"><span class="k">Morocco</span><span class="t"><i style="width:8.2%"></i></span><span class="v">707<em>5%</em></span></li><li title="Tunisia: 351 followers (2.4%)"><span class="k">Tunisia</span><span class="t"><i style="width:4.1%"></i></span><span class="v">351<em>2%</em></span></li><li title="Algeria: 196 followers (1.4%)"><span class="k">Algeria</span><span class="t"><i style="width:2.3%"></i></span><span class="v">196<em>1%</em></span></li><li title="Jordan: 190 followers (1.3%)"><span class="k">Jordan</span><span class="t"><i style="width:2.2%"></i></span><span class="v">190<em>1%</em></span></li><li title="Libya: 180 followers (1.2%)"><span class="k">Libya</span><span class="t"><i style="width:2.1%"></i></span><span class="v">180<em>1%</em></span></li></ul><p class="cap">60% are in Saudi Arabia, the market Cybercast is built for. Riyadh Region alone: 4,133.</p></figure><figure class="chart"><figcaption><b>Industry</b><span>Top 11</span></figcaption><ul class="bl"><li class="hot" title="IT Services and IT Consulting: 5,202 followers (18.2%)"><span class="k">IT Services and IT Consulting</span><span class="t"><i style="width:100.0%"></i></span><span class="v">5,202<em>18%</em></span></li><li class="hot" title="Technology, Information and Internet: 3,653 followers (12.8%)"><span class="k">Technology, Information and Internet</span><span class="t"><i style="width:70.2%"></i></span><span class="v">3,653<em>13%</em></span></li><li class="hot" title="Computer and Network Security: 3,008 followers (10.5%)"><span class="k">Computer and Network Security</span><span class="t"><i style="width:57.8%"></i></span><span class="v">3,008<em>11%</em></span></li><li class="hot" title="Software Development: 1,464 followers (5.1%)"><span class="k">Software Development</span><span class="t"><i style="width:28.1%"></i></span><span class="v">1,464<em>5%</em></span></li><li title="Government Administration: 1,387 followers (4.8%)"><span class="k">Government Administration</span><span class="t"><i style="width:26.7%"></i></span><span class="v">1,387<em>5%</em></span></li><li title="Banking: 1,371 followers (4.8%)"><span class="k">Banking</span><span class="t"><i style="width:26.4%"></i></span><span class="v">1,371<em>5%</em></span></li><li title="Higher Education: 942 followers (3.3%)"><span class="k">Higher Education</span><span class="t"><i style="width:18.1%"></i></span><span class="v">942<em>3%</em></span></li><li title="Telecommunications: 821 followers (2.9%)"><span class="k">Telecommunications</span><span class="t"><i style="width:15.8%"></i></span><span class="v">821<em>3%</em></span></li><li title="Financial Services: 732 followers (2.6%)"><span class="k">Financial Services</span><span class="t"><i style="width:14.1%"></i></span><span class="v">732<em>3%</em></span></li><li class="hot" title="Data Security Software Products: 626 followers (2.2%)"><span class="k">Data Security Software Products</span><span class="t"><i style="width:12.0%"></i></span><span class="v">626<em>2%</em></span></li><li title="Business Consulting and Services: 604 followers (2.1%)"><span class="k">Business Consulting and Services</span><span class="t"><i style="width:11.6%"></i></span><span class="v">604<em>2%</em></span></li></ul><p class="cap">Technology and security companies in blue: 49%. The rest of the list is who buys from them: government, banking, telecom, financial services, oil and gas.</p></figure><div class="stack"><figure class="chart"><figcaption><b>Job function</b><span>Top 7 of 26</span></figcaption><ul class="bl"><li class="hot" title="Information Technology: 7,949 followers (37.4%)"><span class="k">Information Technology</span><span class="t"><i style="width:100.0%"></i></span><span class="v">7,949<em>37%</em></span></li><li class="hot" title="Engineering: 3,761 followers (17.7%)"><span class="k">Engineering</span><span class="t"><i style="width:47.3%"></i></span><span class="v">3,761<em>18%</em></span></li><li title="Business Development: 1,495 followers (7.0%)"><span class="k">Business Development</span><span class="t"><i style="width:18.8%"></i></span><span class="v">1,495<em>7%</em></span></li><li title="Operations: 1,399 followers (6.6%)"><span class="k">Operations</span><span class="t"><i style="width:17.6%"></i></span><span class="v">1,399<em>7%</em></span></li><li title="Sales: 1,383 followers (6.5%)"><span class="k">Sales</span><span class="t"><i style="width:17.4%"></i></span><span class="v">1,383<em>6%</em></span></li><li title="Education: 677 followers (3.2%)"><span class="k">Education</span><span class="t"><i style="width:8.5%"></i></span><span class="v">677<em>3%</em></span></li><li title="Program and Project Management: 503 followers (2.4%)"><span class="k">Program and Project Management</span><span class="t"><i style="width:6.3%"></i></span><span class="v">503<em>2%</em></span></li></ul><p class="cap">55% work in IT and engineering, where security teams sit. Business development and sales, the vendor side, come next.</p></figure><figure class="chart"><figcaption><b>Company size</b><span>Enterprise in blue</span></figcaption><ul class="bl"><li class="hot" title="10001+ employees: 3,136 followers (15.4%)"><span class="k">10001+ employees</span><span class="t"><i style="width:71.8%"></i></span><span class="v">3,136<em>15%</em></span></li><li class="hot" title="5001 to 10000 employees: 1,290 followers (6.3%)"><span class="k">5001 to 10000 employees</span><span class="t"><i style="width:29.5%"></i></span><span class="v">1,290<em>6%</em></span></li><li class="hot" title="1001 to 5000 employees: 4,367 followers (21.4%)"><span class="k">1001 to 5000 employees</span><span class="t"><i style="width:100.0%"></i></span><span class="v">4,367<em>21%</em></span></li><li title="501 to 1000 employees: 2,022 followers (9.9%)"><span class="k">501 to 1000 employees</span><span class="t"><i style="width:46.3%"></i></span><span class="v">2,022<em>10%</em></span></li><li title="201 to 500 employees: 2,614 followers (12.8%)"><span class="k">201 to 500 employees</span><span class="t"><i style="width:59.9%"></i></span><span class="v">2,614<em>13%</em></span></li><li title="51 to 200 employees: 3,290 followers (16.2%)"><span class="k">51 to 200 employees</span><span class="t"><i style="width:75.3%"></i></span><span class="v">3,290<em>16%</em></span></li><li title="11 to 50 employees: 2,375 followers (11.7%)"><span class="k">11 to 50 employees</span><span class="t"><i style="width:54.4%"></i></span><span class="v">2,375<em>12%</em></span></li><li title="2 to 10 employees: 1,127 followers (5.5%)"><span class="k">2 to 10 employees</span><span class="t"><i style="width:25.8%"></i></span><span class="v">1,127<em>6%</em></span></li><li title="Self-employed: 149 followers (0.7%)"><span class="k">Self-employed</span><span class="t"><i style="width:3.4%"></i></span><span class="v">149<em>1%</em></span></li></ul><p class="cap">43% work at organisations with more than 1,000 employees.</p></figure></div></div>
+      <p class="src">Source: LinkedIn page analytics for Cybercast, exported 17 December 2026. Shares are of the followers LinkedIn classifies in each breakdown.</p>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <div><span class="n">02 / Brand launch</span><h2>AIcast, from idea to 5,500 followers in eight months</h2></div>
+        <div>
+          <p class="lede">A sister platform for AI, launched in April 2026 for Saudi decision-makers and technical specialists. It runs on the same systems as Cybercast, which is why one team can carry two brands.</p>
+          <dl class="facts">
+            <dt>Decision</dt><dd>Launch on Cybercast's existing systems instead of building a second operation.</dd>
+            <dt>Role</dt><dd>Led the launch: editorial direction, content, and the visual adaptation of the shared design system.</dd>
+            <dt>Result</dt><dd>5,555 LinkedIn followers by December 2026. LEAP community partner.</dd>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <div><span class="n">03 / Consistency</span><h2>One design system, two brands, two languages</h2></div>
+        <div>
+          <p class="lede">Every infographic, chart, map and quote card on both brands comes from one visual system that I created and direct.</p>
+          <dl class="facts">
+            <dt>Role</dt><dd>Creator and art director. The logos and core palette come from the brand guide. The rest is my direction.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="shots g-2">
+        <figure><img src="assets/info-spend.jpg" alt="AIcast infographic in three columns comparing what the top one percent of AI spenders buy, with ratios and bars" loading="lazy"><figcaption>AIcast infographic.</figcaption></figure>
+        <figure><img src="assets/chart-gap.jpg" alt="AIcast bar chart showing the performance gap between US and Chinese AI models shrinking from 15 to 3 percent" loading="lazy"><figcaption>AIcast chart.</figcaption></figure>
+      </div>
+      <div class="shots g-3">
+        <figure><img src="assets/map-interpol.jpg" alt="Cybercast slide with a map of Africa highlighting participating countries beside four large figures from an Interpol operation" loading="lazy"><figcaption>Cybercast, from a seven-slide series.</figcaption></figure>
+        <figure><img src="assets/chart-exploit.jpg" alt="Cybercast chart in a light theme: share of vulnerabilities exploited on or before disclosure day rising to 87 percent" loading="lazy"><figcaption>Cybercast chart, light theme.</figcaption></figure>
+        <figure><img src="assets/chart-households.jpg" alt="AIcast area chart of the share of US households paying for AI services" loading="lazy"><figcaption>AIcast chart.</figcaption></figure>
+      </div>
+      <div class="shots g-3">
+        <figure><img src="assets/quote-a.jpg" alt="Author quote design with a full-height portrait, an Arabic quote and the playbook cover" loading="lazy"><figcaption>Author quote, Exabeam playbook launch.</figcaption></figure>
+        <figure><img src="assets/quote-b.jpg" alt="Author quote design with a framed portrait above an Arabic quote and the playbook cover" loading="lazy"><figcaption>Same campaign, second layout.</figcaption></figure>
+        <figure><img src="assets/stat-ai.jpg" alt="AIcast statistic card in cyan: Saudi AI commercial registrations up 31 percent" loading="lazy"><figcaption>AIcast statistic card. Source: Ministry of Commerce.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="case" id="systems">
+      <div class="case-head">
+        <div><span class="n">04 / Continuity</span><h2>An editor-led newsroom, with the legwork automated</h2></div>
+        <div>
+          <p class="lede">Editors pick the stories and make the call on every piece. The system prepares the work for them: source checks, platform-specific Arabic copy, the post design and the website draft.</p>
+          <dl class="facts">
+            <dt>Decision</dt><dd>Accuracy outranks speed. Automation takes the repetitive preparation; editorial judgment stays with the editors.</dd>
+            <dt>Role</dt><dd>Designed and built it together with the editorial team, on a mix of AI models and tools: 14 specialised roles and a graded verification step.</dd>
+            <dt>Result</dt><dd>In daily production since 3 October 2026, on X, LinkedIn, WhatsApp and both websites.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="shots g-3">
+        <figure><img src="assets/xa-nca.jpg" alt="Cybercast post about the Saudi National Cybersecurity Authority's updated cryptography standards" loading="lazy"></figure>
+        <figure><img src="assets/xa-gpt.jpg" alt="AIcast post in cyan about a new OpenAI model" loading="lazy"></figure>
+      </div>
+    </article>
+
+    <article class="case" id="video">
+      <div class="case-head">
+        <div><span class="n">05 / Video</span><h2>A video program, from concept to growth driver</h2></div>
+        <div>
+          <p class="lede">I founded the video program for both brands: the concept, the choice of material, and recruiting and coordinating the editors. In the past 12 months its 161 videos drew more than a million impressions on LinkedIn, and it is a top driver of follower growth.</p>
+          <dl class="facts">
+            <dt>Design</dt><dd>Nearly all of the motion and graphic design is mine: animated logo, name tags, context cards, source badges, Arabic subtitles and outros.</dd>
+            <dt>Reach</dt><dd>Cybercast: 60 videos, 805,000 impressions. AIcast: 101 videos, 235,000 impressions. LinkedIn only.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="en three">
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7512058880504373248"><span class="label">AIcast · October 2026</span><b>The White House meeting with the leaders of the AI industry</b><i>Cut from several broadcast sources into one Arabic-subtitled story</i></a>
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7507355464125497344"><span class="label">Cybercast · September 2026</span><b>Mark Zuckerberg on the best antidote to AI-powered attacks</b><i>40,893 views · 93,512 impressions</i></a>
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7507702985708339200"><span class="label">AIcast · September 2026</span><b>HUMAIN's energy campus, the size of 3,100 football pitches</b><i>From LEAP 2026 · 38,906 views · 108,103 impressions</i></a>
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7508073459600568320"><span class="label">Cybercast · September 2026</span><b>"Defending at human speed is like facing a drone with a knife"</b><i>Wael Fattouh, SITE · 38,814 views · 97,698 impressions</i></a>
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7513523842921848836"><span class="label">Cybercast · October 2026</span><b>"We wish there were a magic fix" for AI security</b><i>Majed Al-Salamah, Aramco · 20,024 views · 50,512 impressions</i></a>
+        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7518695194905640961"><span class="label">Cybercast · October 2026</span><b>"Security comes from defence in layers"</b><i>Sundar Pichai, Google · 17,672 views · 44,330 impressions</i></a>
+      </div>
+      <p class="src">The White House story first, then the five most-viewed organic videos across both pages. Each card opens the original LinkedIn post. Figures from LinkedIn page analytics, exported 8 December 2026.</p>
+    </article>
+
+
+  </main>
+</div>
+
+<div class="wrap more">
+
+  <section class="case" id="programs">
+    <div class="case-head">
+      <div><span class="n">06 / Client programs</span><h2>Saudi SOC Modernization Playbook, with Exabeam</h2></div>
+      <div>
+        <p class="lede">A joint Exabeam and Cybercast book for Saudi security leaders: a letter to the CISO and six chapters, produced in Arabic for the local market.</p>
+        <dl class="facts">
+          <dt>Role</dt><dd>Supervisor of the translation team for the Arabic edition. I directed the freelance designer who did the cover and layout, redrew the figures in Arabic, and made the launch visuals.</dd>
+          <dt>Scope</dt><dd>44 designed pages, 43 editorial decisions closed with the client.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="shots g-one">
+      <figure><img src="assets/exabeam-book.jpg" alt="Hardcover book and phone mockup of the playbook on a navy ground" loading="lazy"></figure>
+    </div>
+    <div class="book" style="margin-top:56px">
+      <figure class="shots"><figure><img src="assets/ciso-brief.jpg" alt="Cover of the Arabic booklet The CISO Brief, dated December 2025, beside its credits page, which names Hasan Adra under management and supervision" loading="lazy"><figcaption>Cover and credits page. The credit reads: Management and supervision, Hasan Adra, Operations Manager at Cybercast.</figcaption></figure></figure>
+      <div>
+        <span class="label">Cybercast's own publication · Black Hat MEA 2025</span>
+        <h3>The CISO Brief: Towards Securing Saudi Vision 2030</h3>
+        <p class="ar" lang="ar" dir="rtl">موجز مدير الأمن السيبراني: نحو تأمين رؤية السعودية 2030</p>
+        <p>Cybercast's first exclusive booklet, handed to CISOs at Black Hat MEA in December 2025. I managed and supervised its production from brief to print: 53 pages built from founder-led research and interviews, the work of contributing writers and specialists, the editorial team and the content studio.</p>
+        <p>My name is on the credits page under Management and Supervision.</p>
+      </div>
+    </div>
+    <div class="cols four" style="margin-top:56px">
+      <div><h3>Black Hat MEA campaign</h3><p>Coordinated the campaign and coverage before, during and after the 2025 event: content, materials, and liaison with the organizers.</p></div>
+      <div><h3>Resecurity special report</h3><p>Co-developed a customised edition of a threat intelligence report and wrote the accompanying thought leadership article.<br><a href="https://cybersecuritycast.com/resource/%d8%a7%d9%84%d8%af%d9%84%d9%8a%d9%84-%d8%a7%d9%84%d8%b9%d9%85%d9%84%d9%8a-%d9%84%d8%aa%d8%b7%d8%a8%d9%8a%d9%82-%d8%a7%d8%b3%d8%aa%d8%ae%d8%a8%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d9%87%d8%af/">Read the report</a></p></div>
+      <div><h3>Vendor byline campaign</h3><p>Turned a global hardware vendor's executive opinion piece into a campaign: Arabic edit, source verification, featured image, and a 17-asset social pack across four platforms.</p></div>
+      <div><h3>Expert voices</h3><p>Opinion pieces under the bylines of cybersecurity leaders, from full ghostwriting to developing their drafts. Plus NOZOM's complete website content.<br><a href="https://nozomtechs.com/">nozomtechs.com</a></p></div>
+    </div>
+  </section>
+
+  <section class="case" id="audio">
+    <div class="case-head">
+      <div><span class="n">07 / Audio</span><h2>Arabic audio learning for Bookboon</h2></div>
+      <div>
+        <p class="lede">Commissioned by Bookboon Learning, Denmark, for its Arabic audio library: expert talks on AI, data, management and communication, written for professionals who listen on the move.</p>
+        <dl class="facts">
+          <dt>Role</dt><dd>End to end, alone: topic proposal, script, voice recording, editing and mastering.</dd>
+          <dt>Scope</dt><dd>Nine topics scripted between 2023 and 2025, including AI at work, data chaos, rebuilding trust after layoffs, and difficult conversations.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="audio">
+      <span class="label">Sample · Mastering difficult conversations at work · Arabic · 45 seconds</span>
+      <audio controls preload="metadata" src="assets/bookboon-sample.mp3"></audio>
+      <span>Written, voiced and produced by me. The full episode runs 13 minutes.</span>
+    </div>
+    <p class="notice">Note: my titles are currently unlisted on Bookboon because of sanctions-compliance restrictions tied to my circumstances at the time, unrelated to the content.</p>
+  </section>
+
+  <section class="case" id="writing">
+    <div class="case-head">
+      <div><span class="n">08 / Writing</span><h2>I write in English as easily as in Arabic</h2></div>
+      <div>
+        <p class="lede">Features, reviews and news written directly in English, plus years of moving complex material between the two languages for clients such as Kaspersky, PwC and Intel.</p>
+        <dl class="facts">
+          <dt>Worth knowing</dt><dd>I built this the long way. I was editing and writing professionally from 2018, and in English from 2019, years before AI writing tools existed as they do today. The pieces below come from that period.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="en">
+      <a href="https://www.samma3a.com/en-ae/blogs/tech/apple-macbook-pro-14-16-inch-2021-review"><span class="label">Review</span><b>Apple MacBook Pro 14 and 16-inch (2021)</b><i>Samma3a</i></a>
+      <a href="https://www.samma3a.com/tech/en/product-reviews/xiaomi-pad-5-android-tablet-review/"><span class="label">Review</span><b>Xiaomi Pad 5: the best for the money</b><i>Samma3a</i></a>
+      <a href="https://www.samma3a.com/en-ae/blogs/tech/apple-airpods-max-headphones-review"><span class="label">Review</span><b>Apple AirPods Max headphones</b><i>Samma3a</i></a>
+      <a href="https://www.samma3a.com/tech/en/how-to-get-verified-on-tiktok/"><span class="label">Guide</span><b>How to get verified on TikTok</b><i>Samma3a</i></a>
+    </div>
+    <h3 class="sub">Exclusives for MENA Tech</h3>
+    <a class="feat" href="https://www.menatech.net/magazine-gallery/magazine-11th-edition/">
+      <div><span class="label">Exclusive data study · MENA Tech Magazine, issue 11</span><b>How Arab users adopt AI tools</b></div>
+      <p>Original research: an exclusive study of how people across the Arab world use AI tools, which I carried out for the magazine. It is the piece of writing I put the most work into.</p>
+    </a>
+    <div class="en">
+      <a href="https://www.menatech.net/%d8%a7%d9%84%d8%a3%d9%85%d9%86-%d8%a7%d9%84%d8%b3%d9%8a%d8%a8%d8%b1%d8%a7%d9%86%d9%8a-%d9%8a%d8%aa%d8%ba%d9%8a%d8%b1-%d8%a8%d9%81%d8%b6%d9%84-%d8%a7%d9%84%d8%b0%d9%83%d8%a7%d8%a1-%d8%a7%d9%84%d8%a7%d8%b5%d8%b7%d9%86%d8%a7%d8%b9%d9%8a-%d9%85%d9%82%d8%a7%d8%a8%d9%84%d8%a9-%d9%85%d8%b9-%d9%86%d8%a7%d8%a6%d8%a8-%d8%b1%d8%a6%d9%8a%d8%b3-aws-%d9%84%d9%84%d8%a3%d9%85%d9%86/"><span class="label">Executive interview</span><b>How AI is changing cybersecurity, with the VP of Security Services at AWS</b><i>MENA Tech · Arabic edition</i></a>
+      <a href="https://www.menatech.net/%d8%b9%d8%af%d8%af-%d9%85%d8%b3%d8%aa%d8%ae%d8%af%d9%85%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%aa%d8%b1%d9%86%d8%aa-%d9%81%d9%8a-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d8%a7%d9%84%d8%b9%d8%b1%d8%a8%d9%8a-%d9%8a%d8%a8%d9%84%d8%ba-348-%d9%85%d9%84%d9%8a%d9%88%d9%86%d8%a7%d9%8b-%d9%88%d8%a7%d9%84%d9%81%d8%ac%d9%88%d8%a9-%d9%85%d8%b9-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-%d8%aa%d8%aa%d9%82%d9%84%d8%b5/"><span class="label">Data report</span><b>Internet users in the Arab world reach 348 million</b><i>MENA Tech</i></a>
+    </div>
+    <h3 class="sub">Between the two languages</h3>
+    <ul class="writing">
+      <li><span>Translation</span><a href="https://me.kaspersky.com/about/press-releases/kaspersky-discovers-sophisticated-chrome-zero-day-exploit-used-in-active-attacks">Kaspersky discovers a Chrome zero-day used in active attacks, English to Arabic</a></li>
+      <li><span>Translation</span><a href="https://www.pwc.com/m1/en/publications/case-for-gcc-common-sustainable-finance-framework-ar.html">PwC: the case for a GCC common sustainable finance framework, English to Arabic</a></li>
+    </ul>
+  </section>
+
+  <section class="case" id="craft">
+    <div class="case-head">
+      <div><span class="n">09 / Craft</span><h2>Hands-on in the tools, multiplied by AI</h2></div>
+      <div>
+        <p class="lede">AI has removed most limits on execution, but only for someone who knows what the tool should be doing. Knowing the craft by hand is what lets me specify, judge and correct work that a prompt alone cannot reach, and brief designers and editors in their own terms.</p>
+        <dl class="facts">
+          <dt>Read this as</dt><dd>My levels by hand, measured the old way, before AI. What I deliver with AI on top is the work on this page.</dd>
+        </dl>
+      </div>
+    </div>
+    <ul class="path">
+      <li><b>Illustrator</b><span>Intermediate</span></li>
+      <li><b>Photoshop</b><span>Slightly below intermediate</span></li>
+      <li><b>Premiere Pro</b><span>Intermediate</span></li>
+      <li><b>After Effects</b><span>Slightly below intermediate</span></li>
+      <li><b>Blender</b><span>Intermediate</span></li>
+      <li><b>InDesign and Audition</b><span>Also in my toolkit</span></li>
+    </ul>
+  </section>
+
+  <section class="case">
+    <h2 class="sec-title">The path here</h2>
+    <ul class="path">
+      <li><b>Cybercast and AIcast, KSA</b><span>Operations manager: content, growth and marketing. Owner of the content plan and priorities. 2025 to now. Team of up to 11.</span></li>
+      <li><b>MENA Tech, UAE</b><span>Editor, author and translator. Clients included Intel, Kaspersky and PwC. 2024 to 2025.</span></li>
+      <li><b>Bookboon Learning, Denmark</b><span>Author and podcast producer, Arabic audio on AI and business. 2023 to 2025.</span></li>
+      <li><b>Urtrips, Turkey</b><span>English editor. Built an OpenAI editing pipeline over 3,000+ drafts in 2022, cutting revision cycles by 70%.</span></li>
+      <li><b>Go360 Digital, Turkey</b><span>Writer and editor, 400+ pieces in Arabic and English. 2019 to 2023.</span></li>
+      <li><b>Arageek, UK</b><span>Managing editor, led production of 5,000+ articles, with a hand in content planning and performance reporting. 2018 to 2021.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="label">How this work is made</span>
+    <div>
+      <p>Most of what you see comes out of systems I design and direct, including component libraries, scripts and AI-assisted workflows. I set the direction and approve every output. Where a designer or a brand guide did part of the work, the case says so.</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
